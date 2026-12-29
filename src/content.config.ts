@@ -55,7 +55,15 @@ const detail = z.object({
    * plain string, not `localized`: it is a company name, the same call
    * `CompanyLogo.astro` makes for the track record.
    */
-  clientLogos: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
+  clientLogos: z
+    .array(
+      z.object({
+        src: z.string(),
+        alt: z.string(),
+        preserveColor: z.boolean().default(false),
+      }),
+    )
+    .default([]),
 });
 
 const projects = defineCollection({

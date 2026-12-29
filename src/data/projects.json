@@ -621,7 +621,8 @@
       "clientLogos": [
         {
           "src": "/media/logos/kukinas.svg",
-          "alt": "Kukinas"
+          "alt": "Kukinas",
+          "preserveColor": true
         }
       ]
     }
