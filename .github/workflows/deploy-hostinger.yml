@@ -1,0 +1,97 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yamil-me-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://yamil.me/
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - run: npm run build
+      - name: Publish the static build
+        shell: bash
+        env:
+          HOSTINGER_FTPS_CONFIG: ${{ secrets.HOSTINGER_FTPS_CONFIG }}
+        run: |
+          set -euo pipefail
+          : "${HOSTINGER_FTPS_CONFIG:?Missing the production secret HOSTINGER_FTPS_CONFIG}"
+          test -s dist/index.html
+
+          curl_config="$(mktemp)"
+          trap 'rm -f "$curl_config"' EXIT
+          deployment_host="$(node - "$curl_config" <<'NODE'
+          const { writeFileSync } = require('node:fs');
+          const { isIP } = require('node:net');
+
+          const { hostname, address, username, password } = JSON.parse(process.env.HOSTINGER_FTPS_CONFIG);
+          if (!/^[a-z0-9-]+\.hstgr\.io$/i.test(hostname) || isIP(address) !== 4 ||
+              !username || !password || /[:\r\n]/.test(username) || /[\r\n]/.test(password)) {
+            throw new Error('Invalid Hostinger FTPS configuration');
+          }
+
+          const config = [
+            'resolve = ' + JSON.stringify(hostname + ':21:' + address),
+            'user = ' + JSON.stringify(username + ':' + password),
+          ].join('\n') + '\n';
+          writeFileSync(process.argv[2], config);
+          process.stdout.write(hostname);
+          NODE
+          )"
+
+          upload() {
+            local file="$1" remote_path="$2"
+            shift 2
+            curl --config "$curl_config" --silent --show-error --ssl-reqd \
+              --connect-timeout 15 --max-time 120 --retry 2 --ftp-create-dirs \
+              "$@" --upload-file "$file" "ftp://$deployment_host/$remote_path"
+          }
+
+          while IFS= read -r -d '' file; do
+            remote_path="$(node -e 'process.stdout.write(process.argv[1].split("/").map(encodeURIComponent).join("/"))' "${file#dist/}")"
+            upload "$file" "$remote_path"
+          done < <(find dist -type f ! -path dist/index.html -print0)
+
+          # Assets are in place before the new index is made visible.
+          staged_index=".index-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.html"
+          upload dist/index.html "$staged_index" \
+            --quote "-RNFR $staged_index" --quote "-RNTO index.html"
+      - name: Verify the deployed index
+        shell: bash
+        run: |
+          set -euo pipefail
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          for attempt in {1..10}; do
+            url="https://yamil.me/?deploy=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$attempt"
+            if curl --fail --silent --show-error --compressed --max-time 15 "$url" -o "$response" &&
+              cmp -s dist/index.html "$response"; then
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "::error::The public index did not match the deployed Astro build."
+          exit 1
