@@ -506,5 +506,124 @@
         }
       ]
     }
+  },
+  {
+    "id": "kukinas",
+    "title": {
+      "es": "Kukinas · Sitio web y catálogo",
+      "en": "Kukinas · Website and catalog"
+    },
+    "summary": {
+      "es": "Diseñé y desarrollé un sitio que reúne el catálogo, el contacto comercial y el recetario de Kukinas.",
+      "en": "I designed and built a website that brings together Kukinas’s product catalog, trade enquiries, and recipes."
+    },
+    "axis": "engineering",
+    "tier": "secondary",
+    "shape": "horizontal",
+    "client": "Kukinas",
+    "year": 2026,
+    "roles": [
+      {
+        "es": "Diseño web",
+        "en": "Web design"
+      },
+      {
+        "es": "Desarrollo WordPress",
+        "en": "WordPress development"
+      }
+    ],
+    "poster": "/media/kukinas-inicio.webp",
+    "coverTint": [54, 13, 18],
+    "featured": true,
+    "order": 10,
+    "detail": {
+      "lead": {
+        "es": "Kukinas, una marca cordobesa de galletitas y alfajores, necesitaba presentar su catálogo a quienes eligen qué comprar y facilitar el contacto con los comercios que quieren vender sus productos. Diseñé y desarrollé el sitio y amplié el proyecto con un recetario que el equipo puede actualizar desde WordPress.",
+        "en": "Kukinas, a cookie and alfajor brand from Córdoba, needed to showcase its range to shoppers and make it easy for retailers to get in touch. I designed and built the site, then added a recipe collection the team can update in WordPress."
+      },
+      "facts": [
+        {
+          "label": { "es": "Rol", "en": "Role" },
+          "value": { "es": "Diseño web y desarrollo WordPress", "en": "Web design and WordPress development" }
+        },
+        {
+          "label": { "es": "Herramientas", "en": "Tools" },
+          "value": { "es": "Pencil, Python, WordPress y Elementor Pro", "en": "Pencil, Python, WordPress, and Elementor Pro" }
+        },
+        {
+          "label": { "es": "Alcance", "en": "Scope" },
+          "value": {
+            "es": "Sitio institucional, catálogo, contacto comercial, novedades y recetario",
+            "en": "Brand website, product catalog, trade enquiries, news, and recipes"
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": { "es": "Un catálogo para dos públicos", "en": "A catalog for two audiences" },
+          "body": [
+            {
+              "es": "Organicé los productos por línea para que fuera fácil comparar variedades y presentaciones. La navegación da acceso al catálogo y mantiene visible el contacto comercial para comercios y distribuidores.",
+              "en": "I grouped products by range so visitors could compare flavours and pack sizes. The navigation makes the catalog easy to find and keeps the trade contact visible for retailers and distributors."
+            }
+          ]
+        },
+        {
+          "heading": { "es": "Del prototipo a Elementor", "en": "From prototype to Elementor" },
+          "body": [
+            {
+              "es": "Diseñé las páginas en Pencil y usé un script en Python para convertir los prototipos HTML en plantillas de Elementor. El script traduce la estructura y el contenido a contenedores y widgets editables. También desarrollé un plugin para piezas a medida, como el carrusel de productos de la portada y el catálogo por líneas.",
+              "en": "I designed the pages in Pencil and used a Python script to turn the HTML prototypes into Elementor templates. The script maps the structure and content to editable containers and widgets. I also built a plugin for custom components, including the homepage product carousel and the catalog with range filters."
+            }
+          ]
+        },
+        {
+          "heading": { "es": "Publicar y seguir una receta", "en": "Publishing and following a recipe" },
+          "body": [
+            {
+              "es": "El equipo carga tiempos, porciones, ingredientes y pasos en campos de WordPress. La plantilla compone cada receta y permite marcar ingredientes y pasos mientras se cocina, imprimirla y consultar los productos que se usan.",
+              "en": "The team enters timings, servings, ingredients, and steps in WordPress fields. The template lays out each recipe and lets readers tick off ingredients and steps as they cook, print the recipe, and find the products it uses."
+            }
+          ]
+        },
+        {
+          "heading": { "es": "Resultado", "en": "Outcome" },
+          "body": [
+            {
+              "es": "El sitio en producción reúne la presentación de la marca, el catálogo y el contacto comercial. Desde Novedades se pueden buscar recetas y notas por título, filtrarlas por categoría y pasar de una receta al producto con el que se prepara.",
+              "en": "The live site brings together the brand story, product catalog, and trade contact. In News, visitors can search for recipes and articles by title, filter by category, and follow a recipe to the product it uses."
+            }
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/media/kukinas-catalogo.webp",
+          "alt": {
+            "es": "Catálogo de Kukinas con filtros por línea y tarjetas de galletitas con sus presentaciones",
+            "en": "Kukinas catalog with product range filters and cookie cards showing pack sizes"
+          },
+          "wide": true
+        },
+        {
+          "src": "/media/kukinas-recetario.webp",
+          "alt": {
+            "es": "Receta de tiramisú con una foto de las copas y un acceso directo a la preparación",
+            "en": "Tiramisu recipe with a photo of the dessert glasses and a shortcut to the instructions"
+          },
+          "wide": true
+        }
+      ],
+      "link": {
+        "label": { "es": "Ver el sitio de Kukinas", "en": "Visit the Kukinas website" },
+        "href": "https://kukinas.com/"
+      },
+      "clientLogos": [
+        {
+          "src": "/media/logos/kukinas.svg",
+          "alt": "Kukinas"
+        }
+      ]
+    }
   }
 ]
