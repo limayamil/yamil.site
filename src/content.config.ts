@@ -72,6 +72,8 @@ const projects = defineCollection({
     title: localized,
     /** The deck under the title, on the tile itself. Keep it to one sentence. */
     summary: localized,
+    /** A documented result that can fit on the reverse of a grid tile. */
+    cardImpact: z.object({ headline: localized, description: localized }).optional(),
     /**
      * Which of the three capabilities this belongs to. The values are the same
      * keys as `Capability.icon` in `profile.ts` — that shared key is what lets

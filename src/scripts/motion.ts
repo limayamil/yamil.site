@@ -11,6 +11,7 @@ import {
  *   1. reveal elements once as they enter the viewport
  *   2. play a tile's loop on hover (pointer) or when centred (touch)
  *  2b. pan case images and crossfade only after the next one is decoded
+ *  2c. briefly turn one visible website tile to show its outcome
  *   3. keep the footer clock ticking
  *   4. fetch the footer's live weather reading once, on load
  *   5. drive the capability panel from whichever axis is hovered or focused,
@@ -401,6 +402,97 @@ function initCaseMedia(): void {
   reducedMotion.addEventListener('change', () => {
     for (const host of hosts) schedule(host);
   });
+}
+
+/* -- 2c. Website card outcomes ------------------------------------------- */
+
+function initCardImpacts(): void {
+  const tiles = document.querySelectorAll<HTMLElement>('[data-card-impact]');
+  if (tiles.length === 0 || !('IntersectionObserver' in window)) return;
+
+  const visible = new Set<HTMLElement>();
+  const shown = new Set<HTMLElement>();
+  let active: HTMLElement | undefined;
+  let last: HTMLElement | undefined;
+  let timer: number | undefined;
+
+  const isHovered = (tile: HTMLElement) => canHover.matches && tile.matches(':hover');
+
+  const reset = () => {
+    window.clearTimeout(timer);
+    timer = undefined;
+    active?.removeAttribute('data-impact-visible');
+    active = undefined;
+  };
+
+  const schedule = () => {
+    if (active || timer !== undefined || visible.size === 0 || document.hidden || reducedMotion.matches) return;
+
+    // One timer keeps the cards apart, with a new delay and choice each cycle.
+    timer = window.setTimeout(() => {
+      timer = undefined;
+      if (document.hidden || reducedMotion.matches) return;
+
+      const available = Array.from(visible).filter(
+        (tile) => !tile.matches(':focus-within') && !isHovered(tile),
+      );
+      if (available.length === 0) {
+        schedule();
+        return;
+      }
+
+      const unseen = available.filter((tile) => !shown.has(tile));
+      if (unseen.length === 0) shown.clear();
+      const candidates = unseen.length > 0 ? unseen : available.filter((tile) => tile !== last);
+      const pool = candidates.length > 0 ? candidates : available;
+
+      const tile = pool[Math.floor(Math.random() * pool.length)];
+      active = tile;
+      last = tile;
+      shown.add(tile);
+      tile.setAttribute('data-impact-visible', '');
+
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        if (!isHovered(tile)) sync();
+      }, 4_300 + Math.random() * 1_000);
+    }, 4_000 + Math.random() * 5_000);
+  };
+
+  const threshold = 0.5;
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const tile = entry.target as HTMLElement;
+      if (entry.isIntersecting && entry.intersectionRatio >= threshold) visible.add(tile);
+      else visible.delete(tile);
+    }
+    if (visible.size === 0 || (active && !visible.has(active))) reset();
+    schedule();
+  }, { threshold });
+
+  const sync = () => {
+    reset();
+    schedule();
+  };
+
+  // When the reading timer expires under the pointer, the active tile holds
+  // the turn until the pointer leaves. The grid waits for it before resuming.
+  const release = (tile: HTMLElement) => {
+    if (active === tile && timer === undefined) sync();
+  };
+
+  tiles.forEach((tile) => {
+    observer.observe(tile);
+    tile.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'touch') release(tile);
+    });
+  });
+
+  canHover.addEventListener('change', () => {
+    if (!canHover.matches && active) release(active);
+  });
+  document.addEventListener('visibilitychange', sync);
+  reducedMotion.addEventListener('change', sync);
 }
 
 /* -- 3. Local clock ------------------------------------------------------- */
@@ -1306,6 +1398,7 @@ initLang();
 // are wired to it.
 initAxes(initFilters());
 initCases();
+initCardImpacts();
 // After `initCases`: both answer to `hashchange`, and on a hash that opens the
 // record the case router runs first to close whatever case was open and restore
 // its scroll position, so the track's own positioning gets the last word.

@@ -25,7 +25,9 @@ interface Props {
 }
 
 const { project, slug, index } = Astro.props;
-const { title, summary, axis, tier, shape, year, poster, coverTint, video, detail } = project;
+const { title, summary, cardImpact, axis, tier, shape, client, year, poster, coverTint, video, detail } =
+  project;
+const impactId = cardImpact ? `tile-impact-${slug}` : undefined;
 
 // The tile borrows the case gallery as a quiet preview. Keep the poster first
 // (it is the meaningful initial frame) and avoid rendering a duplicate when a
@@ -50,87 +52,108 @@ const eager = index === 0;
   data-shape={shape}
   data-axis={axis}
   data-slug={slug}
+  data-card-impact={cardImpact ? '' : undefined}
   style={`--i:${index};--tile-tint:${coverTint.join(' ')}`}
 >
-  <a class="tile-link" href={`#caso/${slug}`}>
-    <div
-      class="tile-media case-media"
-      data-case-media
-      {...video ? {} : { 'data-placeholder': '' }}
-    >
-      {
-        slides.map((src, slideIndex) => {
-          const image = cardImage(src);
-          const active = slideIndex === 0;
+  <a class="tile-link" href={`#caso/${slug}`} aria-describedby={impactId}>
+    <div class="tile-front">
+      <div
+        class="tile-media case-media"
+        data-case-media
+        {...video ? {} : { 'data-placeholder': '' }}
+      >
+        {
+          slides.map((src, slideIndex) => {
+            const image = cardImage(src);
+            const active = slideIndex === 0;
 
-          return (
-            <div
-              class="case-media-frame"
-              data-media-slide
-              data-active={active ? 'true' : 'false'}
+            return (
+              <div
+                class="case-media-frame"
+                data-media-slide
+                data-active={active ? 'true' : 'false'}
+                aria-hidden="true"
+              >
+                <img
+                  {...active
+                    ? { src: image.src, srcset: image.srcset, sizes: CARD_IMAGE_SIZES }
+                    : {
+                        'data-src': image.src,
+                        'data-srcset': image.srcset,
+                        'data-sizes': CARD_IMAGE_SIZES,
+                      }}
+                  alt=""
+                  width="1920"
+                  height="1080"
+                  loading={active && eager ? 'eager' : 'lazy'}
+                  decoding={active && eager ? 'sync' : 'async'}
+                  fetchpriority={active && eager ? 'high' : 'auto'}
+                />
+              </div>
+            );
+          })
+        }
+        {
+          video && (
+            <video
+              src={video}
+              poster={poster}
+              muted
+              loop
+              playsinline
+              preload="none"
               aria-hidden="true"
-            >
-              <img
-                {...active
-                  ? { src: image.src, srcset: image.srcset, sizes: CARD_IMAGE_SIZES }
-                  : {
-                      'data-src': image.src,
-                      'data-srcset': image.srcset,
-                      'data-sizes': CARD_IMAGE_SIZES,
-                    }}
-                alt=""
-                width="1920"
-                height="1080"
-                loading={active && eager ? 'eager' : 'lazy'}
-                decoding={active && eager ? 'sync' : 'async'}
-                fetchpriority={active && eager ? 'high' : 'auto'}
-              />
-            </div>
-          );
-        })
-      }
-      {
-        video && (
-          <video
-            src={video}
-            poster={poster}
-            muted
-            loop
-            playsinline
-            preload="none"
-            aria-hidden="true"
-            tabindex="-1"
-          />
-        )
-      }
+              tabindex="-1"
+            />
+          )
+        }
+      </div>
+
+      <div class="tile-body">
+        <p class="label tile-axis">
+          <span>{axisTitle}</span>
+          <span class="tile-year">{year}</span>
+        </p>
+        <h3 class="tile-title"><Bilingual es={title.es} en={title.en} /></h3>
+        <p class="tile-summary prose-tight">
+          <Bilingual es={summary.es} en={summary.en} />
+        </p>
+      </div>
+
+      {/* Same chevron as `.axis-cue` — the site's one "there is more here" mark. */}
+      <svg
+        class="tile-cue"
+        width="8"
+        height="8"
+        viewBox="0 0 8 8"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M2.75 1.25 5.75 4 2.75 6.75"
+          stroke="currentColor"
+          stroke-width="1.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
     </div>
 
-    <div class="tile-body">
-      <p class="label tile-axis">
-        <span>{axisTitle}</span>
-        <span class="tile-year">{year}</span>
-      </p>
-      <h3 class="tile-title"><Bilingual es={title.es} en={title.en} /></h3>
-      <p class="tile-summary prose-tight">
-        <Bilingual es={summary.es} en={summary.en} />
-      </p>
-    </div>
-
-    {/* Same chevron as `.axis-cue` — the site's one "there is more here" mark. */}
-    <svg
-      class="tile-cue"
-      width="8"
-      height="8"
-      viewBox="0 0 8 8"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M2.75 1.25 5.75 4 2.75 6.75"
-        stroke="currentColor"
-        stroke-width="1.1"
-        stroke-linecap="round"
-        stroke-linejoin="round"></path>
-    </svg>
+    {
+      cardImpact && (
+        <div class="tile-impact" aria-hidden="true">
+          {client && <p class="label">{client}</p>}
+          <Bilingual as="p" class="tile-impact-headline" {...cardImpact.headline} />
+          <Bilingual as="p" class="tile-impact-description" {...cardImpact.description} />
+        </div>
+      )
+    }
   </a>
+
+  {
+    cardImpact && (
+      <p id={impactId} class="sr-only">
+        <Bilingual {...cardImpact.headline} />. <Bilingual {...cardImpact.description} />
+      </p>
+    )
+  }
 </article>

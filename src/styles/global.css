@@ -2492,6 +2492,18 @@ html[data-lang='es'] [data-i18n='en'] {
   --tile-pad: clamp(0.875rem, 1.6vw, 1.375rem);
   position: relative;
   z-index: 1;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: opacity 0.4s var(--ease-io);
+}
+
+.tile-link:focus-visible {
+  outline-offset: -3px;
+}
+
+.tile-front {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -2499,7 +2511,60 @@ html[data-lang='es'] [data-i18n='en'] {
   /* Named, because `.tile-body`'s scrim has to bleed back out by exactly this
      much to reach the tile's edges. */
   padding: var(--tile-pad);
-  transition: opacity 0.4s var(--ease-io);
+}
+
+.tile[data-card-impact] .tile-link {
+  perspective: 65rem;
+}
+
+/* The two faces share a pivot. The link keeps its box through the turn. */
+.tile[data-card-impact] .tile-front,
+.tile-impact {
+  backface-visibility: hidden;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.tile-impact {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.375rem;
+  padding: var(--tile-pad);
+  background:
+    radial-gradient(ellipse at 0% 100%, var(--color-primary-wash), transparent 80%),
+    var(--color-surface);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  transform: rotateY(180deg);
+}
+
+.tile-impact .label {
+  color: var(--color-muted);
+}
+
+.tile-impact-headline {
+  color: var(--color-primary-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.6vw, 2.625rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.tile-impact-description {
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.tile[data-impact-visible] .tile-front {
+  transform: rotateY(-180deg);
+}
+
+.tile[data-impact-visible] .tile-impact {
+  transform: rotateY(0deg);
 }
 
 .tile-media {
@@ -3466,6 +3531,14 @@ html[data-lang='es'] [data-i18n='en'] {
   }
 
   .tile-media[data-placeholder]::before {
+    display: none;
+  }
+
+  .tile[data-impact-visible] .tile-front {
+    transform: none;
+  }
+
+  .tile-impact {
     display: none;
   }
 

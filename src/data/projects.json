@@ -175,6 +175,13 @@
       "es": "El front-end que convirtió un Figma y contenidos provistos en un sitio WordPress responsive, animado y administrable.",
       "en": "A front end that turned a supplied Figma and content into a responsive, animated, editable WordPress site."
     },
+    "cardImpact": {
+      "headline": { "es": "Portfolio editable", "en": "Editable portfolio" },
+      "description": {
+        "es": "El equipo actualiza sus proyectos desde WordPress.",
+        "en": "The team updates its projects directly in WordPress."
+      }
+    },
     "axis": "engineering",
     "tier": "secondary",
     "client": "Gordo Agencia",
@@ -334,6 +341,13 @@
     "summary": {
       "es": "El front-end que llevó un diseño en Figma a un sitio WordPress claro, responsive y orientado a la reserva.",
       "en": "A front end that turned a Figma design into a clear, responsive WordPress site built around bookings."
+    },
+    "cardImpact": {
+      "headline": { "es": "Reservas por WhatsApp", "en": "Bookings via WhatsApp" },
+      "description": {
+        "es": "Acceso directo desde las actividades del club.",
+        "en": "Direct access from the club’s activities."
+      }
     },
     "axis": "engineering",
     "tier": "secondary",
@@ -513,6 +527,13 @@
       "es": "Diseñé y desarrollé un sitio que reúne el catálogo, el contacto comercial y el recetario de Kukinas.",
       "en": "I designed and built a website that brings together Kukinas’s product catalog, trade enquiries, and recipes."
     },
+    "cardImpact": {
+      "headline": { "es": "Recetas interactivas", "en": "Interactive recipes" },
+      "description": {
+        "es": "Podés marcar pasos y ver qué productos usa cada receta.",
+        "en": "Check off steps and see the products each recipe uses."
+      }
+    },
     "axis": "engineering",
     "tier": "secondary",
     "shape": "horizontal",
@@ -631,6 +652,13 @@
       "es": "Diseñé y desarrollé en Astro un sitio trilingüe para explorar los prototipos y servicios de ingeniería de OWL.",
       "en": "I designed and built a trilingual Astro site for exploring OWL’s prototypes and engineering services."
     },
+    "cardImpact": {
+      "headline": { "es": "3 idiomas", "en": "3 languages" },
+      "description": {
+        "es": "Prototipos, servicios y contacto en cada idioma.",
+        "en": "Prototypes, services, and contact in every language."
+      }
+    },
     "axis": "engineering",
     "tier": "secondary",
     "shape": "horizontal",
@@ -738,6 +766,13 @@
     "summary": {
       "es": "Diseñé y desarrollé un sitio trilingüe con un panel propio para publicar vacantes y actualizar logos.",
       "en": "I designed and built a trilingual site with a custom admin panel for publishing vacancies and updating logos."
+    },
+    "cardImpact": {
+      "headline": { "es": "Vacantes editables", "en": "Editable job listings" },
+      "description": {
+        "es": "El equipo publica puestos desde el panel sin redesplegar el sitio.",
+        "en": "The team posts jobs from the admin panel without redeploying."
+      }
     },
     "axis": "engineering",
     "tier": "secondary",
