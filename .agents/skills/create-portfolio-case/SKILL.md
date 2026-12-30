@@ -1,6 +1,6 @@
 ---
 name: create-portfolio-case
-description: Crear o actualizar casos de éxito bilingües del portfolio, sus imágenes y logos de cliente. Usar cuando el usuario entregue una imagen principal, capturas adicionales, recursos de marca e información de un proyecto para convertir `docs/case-template.json` en una entrada real de `src/data/projects.json`, mantener la grilla, optimizar los recursos y validar el sitio Astro.
+description: Crear o actualizar casos de éxito bilingües del portfolio, generar portadas en perspectiva con profundidad de campo y preparar capturas y logos de cliente. Usar cuando el usuario entregue imágenes o información de un proyecto para crear o actualizar una entrada de `src/data/projects.json` a partir de `docs/case-template.json`.
 ---
 
 # Crear un caso de portfolio
@@ -45,18 +45,34 @@ No modificar la plantilla. Usarla para construir la entrada real, pero tomar `sr
 
 ## 4. Preparar las imágenes
 
-- Usar la imagen principal como `poster`.
-- Incorporar las imágenes restantes en `detail.gallery`, en el orden entregado.
+- Usar la imagen principal como base del `poster`. Para una portada nueva a partir de una captura plana, aplicar perspectiva y profundidad de campo con la herramienta local `scripts/render-cover.mjs`. Si la imagen ya tiene el efecto o el usuario quiere conservar el encuadre original, usar `scripts/optimize-image.mjs`.
+- Incorporar las imágenes restantes en `detail.gallery`, en el orden entregado, con su encuadre recto y nítido para que se pueda leer el trabajo.
 - Escribir `alt` descriptivo en español e inglés. Añadir `caption` solo cuando aporte contexto; no repetir el título.
 - Dejar dos capturas normales como pareja para que compartan fila cuando haya espacio. Una captura única ya ocupa el ancho disponible. Reservar `wide: true` para una pieza de una galería con varias capturas que necesite las dos columnas para leerse bien.
 - Generar nombres en kebab-case dentro de `public/media/`, con el cliente y la función de la imagen.
-- Normalizar cada poster y captura raster a un WebP canónico de 1920×1080 con `scripts/optimize-image.mjs`:
+- Conservar los originales en `procesar/` y publicar el poster y cada captura raster como WebP de 1920×1080.
+
+### Portada en perspectiva
+
+```powershell
+node .agents/skills/create-portfolio-case/scripts/render-cover.mjs 'procesar/casos/cliente/captura.png' 'public/media/cliente-portada.webp'
+```
+
+La herramienta inclina la captura en perspectiva, encuadra para llenar el 16:9 y desenfoca de forma gradual a ambos lados del foco según la profundidad del plano. Exporta directamente el WebP canónico. Para iterar, renderizar a un archivo de prueba con otro nombre y revisar el resultado antes de exportar la portada definitiva. Usar `--help` para ver los rangos y valores iniciales.
+
+- Probar `--roll=12` o cambiar el signo de `--yaw` para variar la dirección de la diagonal. Bajar la magnitud de `--pitch` cuando el ángulo recorte demasiado.
+- Ajustar `--center-x`, `--center-y` y `--zoom` para componer alrededor del fragmento principal. Revisar el encuadre con el recorte y el degradado que aplica la tarjeta. Dejar el fragmento reconocible en la parte que se ve por encima del texto.
+- Mover `--focus` entre 0 (cerca) y 1 (lejos) hasta que ese fragmento quede nítido. Ampliar `--focus-width` o bajar `--blur` si se pierde demasiado detalle.
+
+### Optimización y tamaños de tarjeta
+
+Usar el optimizador para las capturas de galería y las portadas que ya llegan encuadradas:
 
 ```powershell
 node .agents/skills/create-portfolio-case/scripts/optimize-image.mjs <entrada> <salida.webp>
 ```
 
-El script limita el ancho a 1920 px y usa calidad 82 de forma predeterminada. Si la fuente no está en 16:9, resolver el encuadre antes: las dimensiones intrínsecas del sitio asumen 1920×1080. Conservar los originales en `procesar/`; no reemplazarlos ni borrarlos.
+El optimizador limita el ancho a 1920 px y usa calidad 82 de forma predeterminada. Si la fuente no está en 16:9, resolver el encuadre antes y comprobar las dimensiones de salida, porque el sitio asume 1920×1080.
 
 - Para cada WebP canónico publicado, generar también las dos variantes que consume la grilla. No agregar estos campos al schema: `ProjectCard.astro` deriva sus URLs automáticamente.
 
@@ -64,6 +80,8 @@ El script limita el ancho a 1920 px y usa calidad 82 de forma predeterminada. Si
 node .agents/skills/create-portfolio-case/scripts/optimize-image.mjs public/media/nombre.webp public/media/nombre-card-640.webp --width 640
 node .agents/skills/create-portfolio-case/scripts/optimize-image.mjs public/media/nombre.webp public/media/nombre-card-960.webp --width 960
 ```
+
+- La tarjeta también rota las capturas de `detail.gallery`. Para sostener el efecto en toda la rotación, renderizar cada captura plana a un WebP temporal con `render-cover.mjs` y usar ese resultado como entrada para sus dos variantes `-card`. El WebP canónico de cada captura se publica en plano para la ficha del caso.
 
 ### Logos de cliente
 
