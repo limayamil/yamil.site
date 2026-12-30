@@ -13,7 +13,7 @@
     "detail.sections es el cuerpo del caso: heading + uno o más párrafos (body es un array de localized, un elemento por párrafo).",
     "detail.heroNote, detail.sections[].note y detail.gallery[].note son llamadas manuscritas opcionales de 2–6 palabras. Usá como máximo una nota de sección y una de galería por caso.",
     "detail.metrics son números duros — puede ir vacío si el caso no tiene métricas para mostrar.",
-    "detail.gallery es opcional — 'wide: true' hace que una imagen ocupe las dos columnas de la grilla de galería.",
+    "detail.gallery es opcional. Dos capturas de tamaño normal comparten fila cuando hay espacio y se recorren en horizontal en pantallas angostas. Una captura única ya usa todo el ancho. Reservá 'wide: true' para una captura que necesite ocupar las dos columnas dentro de una galería de varias imágenes.",
     "detail.link es opcional — para linkear al trabajo real cuando existe."
   ],
   "id": "slug-unico-del-caso",

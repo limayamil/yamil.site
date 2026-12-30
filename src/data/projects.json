@@ -302,8 +302,7 @@
           "note": {
             "es": "motion sin perder edición",
             "en": "motion without losing editability"
-          },
-          "wide": true
+          }
         },
         {
           "src": "/media/gordo-agencia-home.webp",
@@ -314,8 +313,7 @@
           "caption": {
             "es": "La Home traduce la identidad visual del Figma a una composición responsive con stickers y animación.",
             "en": "The homepage translates the Figma's visual identity into a responsive composition with stickers and animation."
-          },
-          "wide": true
+          }
         }
       ],
       "link": {
@@ -476,8 +474,7 @@
           "note": {
             "es": "deporte + vida de club",
             "en": "sport + club life"
-          },
-          "wide": true
+          }
         },
         {
           "src": "/media/club-mendio-contacto.webp",
@@ -488,8 +485,7 @@
           "caption": {
             "es": "Contacto reúne indicaciones de acceso, mapa y formulario en un cierre directo del recorrido.",
             "en": "Contact brings together access directions, a map, and a form to close the journey directly."
-          },
-          "wide": true
+          }
         }
       ],
       "link": {
@@ -602,16 +598,14 @@
           "alt": {
             "es": "Catálogo de Kukinas con filtros por línea y tarjetas de galletitas con sus presentaciones",
             "en": "Kukinas catalog with product range filters and cookie cards showing pack sizes"
-          },
-          "wide": true
+          }
         },
         {
           "src": "/media/kukinas-recetario.webp",
           "alt": {
             "es": "Receta de tiramisú con una foto de las copas y un acceso directo a la preparación",
             "en": "Tiramisu recipe with a photo of the dessert glasses and a shortcut to the instructions"
-          },
-          "wide": true
+          }
         }
       ],
       "link": {
@@ -719,16 +713,14 @@
           "alt": {
             "es": "Página de prototipos personalizables del sitio de OWL Services",
             "en": "Customizable prototypes page on the OWL Services website"
-          },
-          "wide": true
+          }
         },
         {
           "src": "/media/owl-services-capacidades.webp",
           "alt": {
             "es": "Página de capacidades de ingeniería para desarrollar un prototipo",
             "en": "Engineering capabilities page for developing a prototype"
-          },
-          "wide": true
+          }
         }
       ],
       "link": {
@@ -829,16 +821,14 @@
           "alt": {
             "es": "Página de soluciones de ingeniería tecnológica de ERB",
             "en": "ERB’s technology engineering solutions page"
-          },
-          "wide": true
+          }
         },
         {
           "src": "/media/erb-carreras.webp",
           "alt": {
             "es": "Página de Carreras de ERB con la presentación del equipo y su forma de trabajo",
             "en": "ERB’s Careers page introducing the team and how they work"
-          },
-          "wide": true
+          }
         }
       ],
       "link": {

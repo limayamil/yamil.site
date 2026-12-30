@@ -3246,22 +3246,41 @@ html[data-lang='es'] [data-i18n='en'] {
   font-size: 0.8125rem;
 }
 
-/* One column until there is room for two — a half-width shot in a 327px column
-   is 155px wide, which is a thumbnail, not a picture. */
 .case-gallery {
+  container: case-gallery / inline-size;
+}
+
+/* At narrow case widths, leave enough of the next shot visible to cue a swipe.
+   Native scrolling also supports a trackpad, scrollbar, and the arrow keys. */
+.case-gallery-track-multiple {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(100% - 2rem);
   gap: clamp(0.625rem, 1.2vw, 1rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
 }
 
-@media (min-width: 34rem) {
-  .case-gallery {
-    grid-template-columns: repeat(2, 1fr);
+.case-gallery-track-multiple .case-shot {
+  scroll-snap-align: start;
+}
+
+/* The right column can still be narrow on desktop. Decide against the gallery
+   width so each image has about 19rem or more in a two-column row. */
+@container case-gallery (min-width: 39rem) {
+  .case-gallery-track-multiple {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
   }
-}
 
-.case-shot-wide {
-  grid-column: 1 / -1;
+  .case-shot-wide {
+    grid-column: 1 / -1;
+  }
 }
 
 .case-shot {
@@ -3303,20 +3322,6 @@ html[data-lang='es'] [data-i18n='en'] {
   width: 3rem;
   height: 1.3rem;
   transform: translateY(-50%) rotate(-4deg);
-}
-
-@media (min-width: 48rem) {
-  .case-shot-wide {
-    width: 92%;
-  }
-
-  .case-shot-wide:nth-child(odd) {
-    justify-self: start;
-  }
-
-  .case-shot-wide:nth-child(even) {
-    justify-self: end;
-  }
 }
 
 @media (max-width: 47.999rem) {

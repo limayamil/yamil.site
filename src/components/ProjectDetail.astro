@@ -31,6 +31,8 @@ const slides = [poster, ...detail.gallery.map((shot) => shot.src)].filter(
 );
 
 const outcomeSectionIndex = detail.sections.length - 1;
+const hasMultipleShots = detail.gallery.length > 1;
+const galleryLabelId = `gallery-${slug}-label`;
 
 ---
 
@@ -214,35 +216,47 @@ const outcomeSectionIndex = detail.sections.length - 1;
   {
     detail.gallery.length > 0 && (
       <div class="case-gallery case-enter" style="--i:4">
-        {detail.gallery.map((shot) => (
-          <figure class:list={['case-shot', shot.wide && 'case-shot-wide']}>
-            {/* `alt` cannot hold two languages the way `Bilingual` does, and a
-                second hidden <img> would still be fetched. So it ships in the
-                served language and `initLang` swaps it — the one attribute on
-                the page that JS translates. */}
-            <img
-              src={shot.src}
-              alt={shot.alt.es}
-              data-alt-es={shot.alt.es}
-              data-alt-en={shot.alt.en}
-              width="1920"
-              height="1080"
-              loading="lazy"
-              decoding="async"
-            />
-            {shot.caption && (
-              <figcaption class="case-caption">
-                <Bilingual es={shot.caption.es} en={shot.caption.en} />
-              </figcaption>
-            )}
-            {shot.note && (
-              <p class="case-shot-note hand">
-                <Doodle name="arrowLeft" class="doodle-enter" />
-                <Bilingual es={shot.note.es} en={shot.note.en} />
-              </p>
-            )}
-          </figure>
-        ))}
+        {hasMultipleShots && (
+          <div id={galleryLabelId} class="sr-only">
+            <Bilingual es="Capturas del proyecto" en="Project screenshots" />
+          </div>
+        )}
+        <div
+          class:list={['case-gallery-track', hasMultipleShots && 'case-gallery-track-multiple']}
+          role={hasMultipleShots ? 'region' : undefined}
+          aria-labelledby={hasMultipleShots ? galleryLabelId : undefined}
+          tabindex={hasMultipleShots ? 0 : undefined}
+        >
+          {detail.gallery.map((shot) => (
+            <figure class:list={['case-shot', shot.wide && 'case-shot-wide']}>
+              {/* `alt` cannot hold two languages the way `Bilingual` does, and a
+                  second hidden <img> would still be fetched. So it ships in the
+                  served language and `initLang` swaps it — the one attribute on
+                  the page that JS translates. */}
+              <img
+                src={shot.src}
+                alt={shot.alt.es}
+                data-alt-es={shot.alt.es}
+                data-alt-en={shot.alt.en}
+                width="1920"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+              />
+              {shot.caption && (
+                <figcaption class="case-caption">
+                  <Bilingual es={shot.caption.es} en={shot.caption.en} />
+                </figcaption>
+              )}
+              {shot.note && (
+                <p class="case-shot-note hand">
+                  <Doodle name="arrowLeft" class="doodle-enter" />
+                  <Bilingual es={shot.note.es} en={shot.note.en} />
+                </p>
+              )}
+            </figure>
+          ))}
+        </div>
       </div>
     )
   }

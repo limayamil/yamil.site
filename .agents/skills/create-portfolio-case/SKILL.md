@@ -48,7 +48,7 @@ No modificar la plantilla. Usarla para construir la entrada real, pero tomar `sr
 - Usar la imagen principal como `poster`.
 - Incorporar las imágenes restantes en `detail.gallery`, en el orden entregado.
 - Escribir `alt` descriptivo en español e inglés. Añadir `caption` solo cuando aporte contexto; no repetir el título.
-- Usar `wide: true` para capturas panorámicas o piezas que necesiten legibilidad a ancho completo.
+- Dejar dos capturas normales como pareja para que compartan fila cuando haya espacio. Una captura única ya ocupa el ancho disponible. Reservar `wide: true` para una pieza de una galería con varias capturas que necesite las dos columnas para leerse bien.
 - Generar nombres en kebab-case dentro de `public/media/`, con el cliente y la función de la imagen.
 - Normalizar cada poster y captura raster a un WebP canónico de 1920×1080 con `scripts/optimize-image.mjs`:
 
