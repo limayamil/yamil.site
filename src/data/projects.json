@@ -626,5 +626,225 @@
         }
       ]
     }
+  },
+  {
+    "id": "owl-services-web",
+    "title": {
+      "es": "OWL Services · Sitio de ingeniería",
+      "en": "OWL Services · Engineering website"
+    },
+    "summary": {
+      "es": "Diseñé y desarrollé en Astro un sitio trilingüe para explorar los prototipos y servicios de ingeniería de OWL.",
+      "en": "I designed and built a trilingual Astro site for exploring OWL’s prototypes and engineering services."
+    },
+    "axis": "engineering",
+    "tier": "secondary",
+    "shape": "horizontal",
+    "client": "OWL Services",
+    "year": 2026,
+    "roles": [
+      {
+        "es": "Arquitectura de información y diseño web",
+        "en": "Information architecture and web design"
+      },
+      {
+        "es": "Desarrollo front-end",
+        "en": "Front-end development"
+      }
+    ],
+    "poster": "/media/owl-services-inicio.webp",
+    "coverTint": [7, 40, 68],
+    "featured": true,
+    "order": 12,
+    "detail": {
+      "lead": {
+        "es": "OWL necesitaba explicar cómo combina hardware, firmware y conectividad para llevar una idea a un prototipo. Desde Nicea, diseñé la estructura del sitio y desarrollé una web estática en español, inglés y portugués.",
+        "en": "OWL needed to explain how it brings together hardware, firmware, and connectivity to turn an idea into a prototype. Working with Nicea, I designed the site structure and built a static website in Spanish, English, and Portuguese."
+      },
+      "facts": [
+        {
+          "label": { "es": "Rol", "en": "Role" },
+          "value": { "es": "Diseño web, desarrollo y coordinación de entrega", "en": "Web design, development, and handoff coordination" }
+        },
+        {
+          "label": { "es": "Stack", "en": "Stack" },
+          "value": { "es": "HTML para la landing inicial y Astro para el sitio estático", "en": "HTML for the initial landing page and Astro for the static site" }
+        },
+        {
+          "label": { "es": "Idiomas", "en": "Languages" },
+          "value": { "es": "Español, inglés y portugués", "en": "Spanish, English, and Portuguese" }
+        }
+      ],
+      "sections": [
+        {
+          "heading": { "es": "De la landing a la web completa", "en": "From landing page to full website" },
+          "body": [
+            {
+              "es": "Preparé una landing provisoria en HTML para el alojamiento que OWL ya usaba. En paralelo, trabajé con Nicea y el equipo de OWL en la jerarquía de la portada y en cómo presentar las capacidades técnicas, los prototipos y los sectores donde trabaja la empresa.",
+              "en": "I prepared a temporary HTML landing page for OWL’s existing hosting. In parallel, I worked with Nicea and OWL on the homepage hierarchy and how to present the company’s technical capabilities, prototypes, and industries."
+            }
+          ]
+        },
+        {
+          "heading": { "es": "Dos recorridos desde la portada", "en": "Two paths from the homepage" },
+          "body": [
+            {
+              "es": "A partir de la revisión con OWL, separé los prototipos personalizables de los servicios especializados y di a cada grupo su propia página y entrada en el menú. El ciclo de doce pasos muestra dónde puede incorporarse OWL, desde los requerimientos hasta la validación del prototipo.",
+              "en": "After reviewing the site with OWL, I gave customizable prototypes and specialist services separate pages and menu entries. The twelve-step process shows where OWL can contribute, from requirements through prototype validation."
+            }
+          ]
+        },
+        {
+          "heading": { "es": "Tres idiomas y una entrega estática", "en": "Three languages and a static handoff" },
+          "body": [
+            {
+              "es": "Implementé las tres versiones en Astro con SEO específico por idioma. Preparé un entorno de revisión y entregué al equipo de OWL el sitio compilado, el código fuente y una guía de publicación para su infraestructura en Amazon S3 y CloudFront.",
+              "en": "I built all three versions in Astro with language-specific SEO. I set up a review environment and handed over the production build, source code, and deployment instructions for OWL’s Amazon S3 and CloudFront infrastructure."
+            }
+          ]
+        },
+        {
+          "heading": { "es": "Resultado", "en": "Outcome" },
+          "body": [
+            {
+              "es": "El sitio publicado permite explorar prototipos, consultar capacidades específicas y contactar al equipo de ingeniería desde cualquiera de los tres idiomas.",
+              "en": "The live site lets visitors explore prototypes, look up specific capabilities, and contact the engineering team in any of the three languages."
+            }
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/media/owl-services-prototipos.webp",
+          "alt": {
+            "es": "Página de prototipos personalizables del sitio de OWL Services",
+            "en": "Customizable prototypes page on the OWL Services website"
+          },
+          "wide": true
+        },
+        {
+          "src": "/media/owl-services-capacidades.webp",
+          "alt": {
+            "es": "Página de capacidades de ingeniería para desarrollar un prototipo",
+            "en": "Engineering capabilities page for developing a prototype"
+          },
+          "wide": true
+        }
+      ],
+      "link": {
+        "label": { "es": "Ver el sitio de OWL Services", "en": "Visit the OWL Services website" },
+        "href": "https://owl-services.com/"
+      }
+    }
+  },
+  {
+    "id": "erb-web",
+    "title": {
+      "es": "ERB · Sitio web y panel de gestión",
+      "en": "ERB · Website and admin panel"
+    },
+    "summary": {
+      "es": "Diseñé y desarrollé un sitio trilingüe con un panel propio para publicar vacantes y actualizar logos.",
+      "en": "I designed and built a trilingual site with a custom admin panel for publishing vacancies and updating logos."
+    },
+    "axis": "engineering",
+    "tier": "secondary",
+    "shape": "vertical",
+    "client": "ERB",
+    "year": 2026,
+    "roles": [
+      {
+        "es": "Diseño web",
+        "en": "Web design"
+      },
+      {
+        "es": "Desarrollo full-stack",
+        "en": "Full-stack development"
+      }
+    ],
+    "poster": "/media/erb-inicio.webp",
+    "coverTint": [24, 27, 53],
+    "featured": true,
+    "order": 14,
+    "detail": {
+      "lead": {
+        "es": "ERB necesitaba presentar sus soluciones de ingeniería industrial en español, inglés y portugués y mantener actualizadas sus vacantes y referencias de clientes. Desde Nicea, diseñé y desarrollé el sitio y un panel para que el equipo gestionara ese contenido.",
+        "en": "ERB needed to present its industrial engineering services in Spanish, English, and Portuguese while keeping its job openings and client references current. Working with Nicea, I designed and built the site and an admin panel the team could use to manage that content."
+      },
+      "facts": [
+        {
+          "label": { "es": "Rol", "en": "Role" },
+          "value": { "es": "Diseño web, desarrollo full-stack y puesta en producción", "en": "Web design, full-stack development, and launch" }
+        },
+        {
+          "label": { "es": "Stack", "en": "Stack" },
+          "value": { "es": "Astro 7, TypeScript, PostgreSQL en Neon y Netlify para el lanzamiento", "en": "Astro 7, TypeScript, PostgreSQL on Neon, and Netlify for the launch" }
+        },
+        {
+          "label": { "es": "Alcance", "en": "Scope" },
+          "value": { "es": "Sitio trilingüe, vacantes y gestión de logos", "en": "Trilingual website, job listings, and logo management" }
+        }
+      ],
+      "sections": [
+        {
+          "heading": { "es": "Una arquitectura para tres líneas de servicio", "en": "Structuring three service areas" },
+          "body": [
+            {
+              "es": "Presenté dos propuestas visuales sobre una misma estructura de contenidos y afiné el diseño con ERB y Nicea. Organicé el recorrido alrededor de telecomunicaciones industriales, ciberseguridad IT/OT y servicios gestionados. La sección de Experiencia reúne industrias, referencias de clientes y casos anonimizados.",
+              "en": "I presented two visual directions built around the same content structure and refined the design with ERB and Nicea. I organized the site around industrial telecommunications, IT/OT cybersecurity, and managed services. The Experience section brings together industries, client references, and anonymized case studies."
+            }
+          ]
+        },
+        {
+          "heading": { "es": "Páginas estáticas y contenido editable", "en": "Static pages and editable content" },
+          "body": [
+            {
+              "es": "Configuré Astro para generar la mayor parte del sitio durante la compilación y resolver desde el servidor las vacantes y los logos que se actualizan desde el panel. Usé PostgreSQL en Neon para los datos y almacenamiento compatible con S3 para los archivos de imagen.",
+              "en": "I configured Astro to generate most of the site at build time and serve job listings and logos dynamically as the team updates them in the admin panel. I used PostgreSQL on Neon for data and S3-compatible storage for image files."
+            }
+          ]
+        },
+        {
+          "heading": { "es": "Puesta en producción", "en": "Going live" },
+          "body": [
+            {
+              "es": "Para llegar a una conferencia, preparé un despliegue de producción en Netlify y coordiné el cambio de DNS con el equipo técnico de ERB. Verifiqué HTTPS, la sección de Carreras, el formulario de contacto y el acceso al panel, y preparé una guía para administrar vacantes y logos.",
+              "en": "To meet a conference deadline, I prepared a production deployment on Netlify and coordinated the DNS change with ERB’s technical team. I verified HTTPS, the Careers section, the contact form, and admin access, and wrote a guide to managing vacancies and logos."
+            }
+          ]
+        },
+        {
+          "heading": { "es": "Resultado", "en": "Outcome" },
+          "body": [
+            {
+              "es": "ERB llegó a la conferencia con el nuevo sitio accesible en su propio dominio. El panel permite publicar puestos y mantener actualizados los logos sin volver a desplegar la web.",
+              "en": "ERB went into the conference with the new site live on its own domain. The admin panel lets the team publish positions and update logos without redeploying the site."
+            }
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/media/erb-soluciones.webp",
+          "alt": {
+            "es": "Página de soluciones de ingeniería tecnológica de ERB",
+            "en": "ERB’s technology engineering solutions page"
+          },
+          "wide": true
+        },
+        {
+          "src": "/media/erb-carreras.webp",
+          "alt": {
+            "es": "Página de Carreras de ERB con la presentación del equipo y su forma de trabajo",
+            "en": "ERB’s Careers page introducing the team and how they work"
+          },
+          "wide": true
+        }
+      ],
+      "link": {
+        "label": { "es": "Ver el sitio de ERB", "en": "Visit the ERB website" },
+        "href": "https://erb.us/"
+      }
+    }
   }
 ]
