@@ -7,11 +7,15 @@ export const CARD_IMAGE_SIZES = '(min-width: 62rem) 24vw, (min-width: 34rem) 50v
  * Full-size sources remain the canonical images for case-study details.
  */
 export function cardImage(src: string): { src: string; srcset?: string } {
-  if (!src.toLowerCase().endsWith('.webp')) return { src };
+  const queryStart = src.indexOf('?');
+  const pathname = queryStart === -1 ? src : src.slice(0, queryStart);
+  if (!pathname.toLowerCase().endsWith('.webp')) return { src };
 
-  const base = src.slice(0, -'.webp'.length);
+  const base = pathname.slice(0, -'.webp'.length);
+  const query = queryStart === -1 ? '' : src.slice(queryStart);
+  const variant = (width: number) => `${base}-card-${width}.webp${query}`;
   return {
-    src: `${base}-card-${CARD_WIDTHS[0]}.webp`,
-    srcset: CARD_WIDTHS.map((width) => `${base}-card-${width}.webp ${width}w`).join(', '),
+    src: variant(CARD_WIDTHS[0]),
+    srcset: CARD_WIDTHS.map((width) => `${variant(width)} ${width}w`).join(', '),
   };
 }

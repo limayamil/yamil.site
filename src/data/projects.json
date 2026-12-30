@@ -528,7 +528,7 @@
         "en": "WordPress development"
       }
     ],
-    "poster": "/media/kukinas-inicio.webp",
+    "poster": "/media/kukinas-inicio.webp?v=perspectiva-56",
     "coverTint": [54, 13, 18],
     "featured": true,
     "order": 10,
@@ -594,14 +594,14 @@
       ],
       "gallery": [
         {
-          "src": "/media/kukinas-catalogo.webp",
+          "src": "/media/kukinas-catalogo.webp?v=perspectiva-56",
           "alt": {
             "es": "Catálogo de Kukinas con filtros por línea y tarjetas de galletitas con sus presentaciones",
             "en": "Kukinas catalog with product range filters and cookie cards showing pack sizes"
           }
         },
         {
-          "src": "/media/kukinas-recetario.webp",
+          "src": "/media/kukinas-recetario.webp?v=perspectiva-56",
           "alt": {
             "es": "Receta de tiramisú con una foto de las copas y un acceso directo a la preparación",
             "en": "Tiramisu recipe with a photo of the dessert glasses and a shortcut to the instructions"
@@ -646,7 +646,7 @@
         "en": "Front-end development"
       }
     ],
-    "poster": "/media/owl-services-inicio.webp",
+    "poster": "/media/owl-services-inicio.webp?v=perspectiva-56",
     "coverTint": [7, 40, 68],
     "featured": true,
     "order": 12,
@@ -709,14 +709,14 @@
       ],
       "gallery": [
         {
-          "src": "/media/owl-services-prototipos.webp",
+          "src": "/media/owl-services-prototipos.webp?v=perspectiva-56",
           "alt": {
             "es": "Página de prototipos personalizables del sitio de OWL Services",
             "en": "Customizable prototypes page on the OWL Services website"
           }
         },
         {
-          "src": "/media/owl-services-capacidades.webp",
+          "src": "/media/owl-services-capacidades.webp?v=perspectiva-56",
           "alt": {
             "es": "Página de capacidades de ingeniería para desarrollar un prototipo",
             "en": "Engineering capabilities page for developing a prototype"
@@ -754,7 +754,7 @@
         "en": "Full-stack development"
       }
     ],
-    "poster": "/media/erb-inicio.webp",
+    "poster": "/media/erb-inicio.webp?v=perspectiva-56",
     "coverTint": [24, 27, 53],
     "featured": true,
     "order": 14,
@@ -817,14 +817,14 @@
       ],
       "gallery": [
         {
-          "src": "/media/erb-soluciones.webp",
+          "src": "/media/erb-soluciones.webp?v=perspectiva-56",
           "alt": {
             "es": "Página de soluciones de ingeniería tecnológica de ERB",
             "en": "ERB’s technology engineering solutions page"
           }
         },
         {
-          "src": "/media/erb-carreras.webp",
+          "src": "/media/erb-carreras.webp?v=perspectiva-56",
           "alt": {
             "es": "Página de Carreras de ERB con la presentación del equipo y su forma de trabajo",
             "en": "ERB’s Careers page introducing the team and how they work"

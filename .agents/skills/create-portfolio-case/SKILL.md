@@ -55,10 +55,10 @@ No modificar la plantilla. Usarla para construir la entrada real, pero tomar `sr
 ### Portada en perspectiva
 
 ```powershell
-node .agents/skills/create-portfolio-case/scripts/render-cover.mjs 'procesar/casos/cliente/captura.png' 'public/media/cliente-portada.webp'
+node .agents/skills/create-portfolio-case/scripts/render-cover.mjs 'procesar/casos/cliente/captura.png' 'public/media/cliente-portada.webp' --zoom=0.56
 ```
 
-La herramienta inclina la captura en perspectiva, encuadra para llenar el 16:9 y desenfoca de forma gradual a ambos lados del foco según la profundidad del plano. Exporta directamente el WebP canónico. Para iterar, renderizar a un archivo de prueba con otro nombre y revisar el resultado antes de exportar la portada definitiva. Usar `--help` para ver los rangos y valores iniciales.
+La herramienta inclina la captura en perspectiva y desenfoca de forma gradual a ambos lados del foco según la profundidad del plano. Exporta directamente el WebP canónico de 1920×1080. Partir de `--zoom=0.56` para que la página se reconozca incluso con el recorte de tarjeta. Los bordes negros del plano pueden quedar a la vista. Para iterar, renderizar a un archivo de prueba con otro nombre y revisar el resultado antes de exportar la portada definitiva. Usar `--help` para ver los rangos y valores iniciales.
 
 - Probar `--roll=12` o cambiar el signo de `--yaw` para variar la dirección de la diagonal. Bajar la magnitud de `--pitch` cuando el ángulo recorte demasiado.
 - Ajustar `--center-x`, `--center-y` y `--zoom` para componer alrededor del fragmento principal. Revisar el encuadre con el recorte y el degradado que aplica la tarjeta. Dejar el fragmento reconocible en la parte que se ve por encima del texto.
@@ -82,6 +82,7 @@ node .agents/skills/create-portfolio-case/scripts/optimize-image.mjs public/medi
 ```
 
 - La tarjeta también rota las capturas de `detail.gallery`. Para sostener el efecto en toda la rotación, renderizar cada captura plana a un WebP temporal con `render-cover.mjs` y usar ese resultado como entrada para sus dos variantes `-card`. El WebP canónico de cada captura se publica en plano para la ficha del caso.
+- Al reemplazar WebP publicados con los mismos nombres, añadir o actualizar `?v=…` en las URLs afectadas. La tarjeta conserva esa versión al derivar los `srcset`. Para comprobar los archivos físicos, usar la ruta hasta `.webp`.
 
 ### Logos de cliente
 

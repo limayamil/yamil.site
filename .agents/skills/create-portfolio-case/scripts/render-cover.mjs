@@ -15,7 +15,7 @@ const controls = {
   pitch: { value: -38, min: -55, max: 55, help: 'Inclinación vertical. Negativo aleja la parte superior.' },
   yaw: { value: 12, min: -45, max: 45, help: 'Inclinación lateral. Positivo acerca la derecha.' },
   roll: { value: -12, min: -45, max: 45, help: 'Giro en el encuadre. Positivo gira en sentido horario.' },
-  zoom: { value: 1, min: 1, max: 3, help: 'Acercamiento sobre el mínimo que llena el cuadro.' },
+  zoom: { value: 1, min: 0.25, max: 3, help: '1 llena el cuadro. Un valor menor aleja la toma y deja el fondo negro a la vista.' },
   'center-x': { value: 0.5, min: 0.05, max: 0.95, help: 'Punto central de la captura, de izquierda a derecha.' },
   'center-y': { value: 0.5, min: 0.05, max: 0.95, help: 'Punto central de la captura, de arriba hacia abajo.' },
   focus: { value: 0.42, min: 0, max: 1, help: 'Posición del foco, de la zona más cercana (0) a la más lejana (1).' },
@@ -66,8 +66,8 @@ function renderPlane(source, project, settings) {
   const sourceCenterY = sourceHeight * settings['center-y'] - 0.5;
   const corners = [project(0, 0), project(width, 0), project(0, height), project(width, height)];
 
-  // Every edge projects to a straight segment. Fitting the four corners
-  // therefore fills the whole frame without sampling beyond the screenshot.
+  // Fitting the four corners defines 1× as the smallest zoom that fills the
+  // frame. Lower values reveal the black background around the plane.
   const scale = Math.min(
     (sourceCenterX + 0.5) / -Math.min(...corners.map(({ x }) => x)),
     (sourceWidth - 0.5 - sourceCenterX) / Math.max(...corners.map(({ x }) => x)),
@@ -75,8 +75,8 @@ function renderPlane(source, project, settings) {
     (sourceHeight - 0.5 - sourceCenterY) / Math.max(...corners.map(({ y }) => y)),
   ) / settings.zoom;
 
-  const nearest = Math.min(...corners.map(({ depth }) => depth));
-  const depthRange = Math.max(...corners.map(({ depth }) => depth)) - nearest;
+  let nearest = Infinity;
+  let farthest = -Infinity;
   const pixels = Buffer.alloc(width * height * channels);
   const depths = new Float32Array(width * height);
 
@@ -84,8 +84,22 @@ function renderPlane(source, project, settings) {
     for (let col = 0; col < width; col++) {
       const index = row * width + col;
       const { x, y, depth } = project(col + 0.5, row + 0.5);
-      const sx = clamp(sourceCenterX + x * scale, 0, sourceWidth - 1);
-      const sy = clamp(sourceCenterY + y * scale, 0, sourceHeight - 1);
+      const sampleX = sourceCenterX + x * scale;
+      const sampleY = sourceCenterY + y * scale;
+      const edge = Math.min(
+        sampleX + 0.5,
+        sourceWidth - 0.5 - sampleX,
+        sampleY + 0.5,
+        sourceHeight - 0.5 - sampleY,
+      );
+      const coverage = settings.zoom < 1 ? clamp(0.5 + edge / scale, 0, 1) : 1;
+      depths[index] = depth;
+      if (coverage === 0) continue;
+
+      nearest = Math.min(nearest, depth);
+      farthest = Math.max(farthest, depth);
+      const sx = clamp(sampleX, 0, sourceWidth - 1);
+      const sy = clamp(sampleY, 0, sourceHeight - 1);
       const left = Math.floor(sx);
       const top = Math.floor(sy);
       const right = Math.min(left + 1, sourceWidth - 1);
@@ -100,19 +114,18 @@ function renderPlane(source, project, settings) {
       for (let channel = 0; channel < channels; channel++) {
         const upper = lerp(source.data[tl + channel], source.data[tr + channel], dx);
         const lower = lerp(source.data[bl + channel], source.data[br + channel], dx);
-        pixels[index * channels + channel] = Math.round(lerp(upper, lower, dy));
+        pixels[index * channels + channel] = Math.round(lerp(upper, lower, dy) * coverage);
       }
-      depths[index] = depthRange > 0 ? (depth - nearest) / depthRange : settings.focus;
     }
   }
 
-  return { pixels, depths };
+  return { pixels, depths, nearest, depthRange: farthest - nearest };
 }
 
 const raw = { width, height, channels };
 
-async function applyDepthOfField({ pixels, depths }, { focus, 'focus-width': focusWidth, blur }) {
-  if (blur < 0.3) return pixels;
+async function applyDepthOfField({ pixels, depths, nearest, depthRange }, { focus, 'focus-width': focusWidth, blur }) {
+  if (blur < 0.3 || depthRange <= 0) return pixels;
 
   // Interpolate Gaussian levels per pixel to vary softness continuously with depth.
   const sigmas = [blur / 8, blur / 4, blur / 2, blur].filter((sigma) => sigma >= 0.3);
@@ -125,7 +138,8 @@ async function applyDepthOfField({ pixels, depths }, { focus, 'focus-width': foc
   const falloff = Math.max(focus, 1 - focus) - halfWidth;
 
   for (let index = 0; index < depths.length; index++) {
-    const distance = clamp((Math.abs(depths[index] - focus) - halfWidth) / falloff, 0, 1);
+    const depth = (depths[index] - nearest) / depthRange;
+    const distance = clamp((Math.abs(depth - focus) - halfWidth) / falloff, 0, 1);
     const sigma = blur * distance;
     let upper = 1;
     while (levels[upper] < sigma) upper++;
